@@ -1,0 +1,9 @@
+- Keep the shared copy hook English-only so every page uses the same content without restoring saved language selections.
+- Homepage Sustainability uses a full-bleed photo band; Our Story uses the shared light split layout to keep these presentations independent.
+- Homepage content uses validated per-section Cloud overrides and shared defaults; public reads use a publishable client, while writes require the encrypted master-passkey session before privileged access.
+- The admin gate uses server-only credentials, timing-safe verification, persistent attempt throttling, eight-hour secure cookies, and credential-rotation invalidation to protect editing without creating visitor accounts.
+- Store ordered gallery entries in the validated page override so uploads, captions and ordering publish together.
+- Contact inquiries are validated server-side and stored privately; only the existing encrypted admin session may list them.
+- Keep all page and shared copy overrides in the existing validated section store; flatten nested English dictionary fields and restore their shape through the shared copy provider so page edits do not introduce a second language or storage system.
+- Group the admin editor by homepage, pages, products, articles and shared details, with separate content and photo views so the same persisted fields remain discoverable on desktop and mobile.
+- Keep site-wide WhatsApp actions in one shared component driven by the configured contact number, so links and preset messages stay consistent.
