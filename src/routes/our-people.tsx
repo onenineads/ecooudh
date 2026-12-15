@@ -29,7 +29,7 @@ function OurPeople() {
           {people.map((p, i) => (
             <div key={i} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
               <Reveal className={i % 2 ? "lg:order-2" : ""}>
-                <img src={p.image} alt={p.title} loading="lazy" className="aspect-[4/3] w-full rounded-sm object-cover" width={960} height={720} />
+                <img src={p.image} alt={p.title} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-sm object-cover" width={960} height={720} />
               </Reveal>
               <Reveal delay={100}>
                 <h3 className="display-md">{p.title}</h3>
@@ -41,7 +41,7 @@ function OurPeople() {
       </section>
 
       <section className="grid grid-cols-1 gap-1 sm:grid-cols-3">
-        {strip.map((src, i) => <img key={i} src={src} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" width={800} height={600} />)}
+        {strip.map((src, i) => <img key={i} src={src} alt="" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" width={800} height={600} />)}
       </section>
     </>
   );

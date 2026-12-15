@@ -43,6 +43,7 @@ export function ProductCard({ slug, index, overrides }: { slug: ProductSlug; ind
             src={overrides?.[`item${index + 1}Image`] || content.image || productImages[slug]}
             alt={name}
             loading="lazy"
+            decoding="async"
             width={960}
             height={1200}
             className="img-zoom h-full w-full object-cover"
@@ -91,7 +92,7 @@ export function Split({
       <div className="container-site section-y grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
         <Reveal className={`lg:col-span-6 ${reverse ? "lg:order-2" : ""}`}>
           <div className="aspect-[4/5] overflow-hidden">
-            <img src={image} alt={alt} loading="lazy" width={960} height={1200} className="h-full w-full object-cover" />
+            <img src={image} alt={alt} loading="lazy" decoding="async" width={960} height={1200} className="h-full w-full object-cover" />
           </div>
         </Reveal>
         <Reveal className="lg:col-span-5 lg:col-start-8" delay={120}>

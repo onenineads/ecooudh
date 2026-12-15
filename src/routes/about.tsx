@@ -26,7 +26,7 @@ const IMPACT = [
 function PhotoBand({ image, alt, eyebrow, title, children }: { image: string; alt: string; eyebrow: string; title: string; children: React.ReactNode }) {
   return (
     <section className="relative flex min-h-[min(80svh,720px)] items-center overflow-hidden bg-obsidian text-on-dark">
-      <img src={image} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" width={1920} height={1080} />
+      <img src={image} alt={alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" width={1920} height={1080} />
       <div className="overlay-hero absolute inset-0" />
       <div className="container-site relative py-20">
         <Reveal className="max-w-2xl">
@@ -76,7 +76,7 @@ function About() {
           {PEOPLE.map((item, i) => ({ ...item, title: hc[`people${i + 1}Title` as keyof typeof hc] || item.title, text: hc[`people${i + 1}Text` as keyof typeof hc] || item.text, img: hc[`people${i + 1}Image` as keyof typeof hc] || item.img })).map((p, i) => (
             <div key={p.title} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
               <Reveal className={i % 2 ? "lg:order-2" : ""}>
-                <img src={p.img} alt={p.title} loading="lazy" className="aspect-[4/3] w-full rounded-sm object-cover" width={960} height={720} />
+                <img src={p.img} alt={p.title} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-sm object-cover" width={960} height={720} />
               </Reveal>
               <Reveal delay={100}>
                 <h3 className="text-2xl font-medium leading-snug lg:text-3xl">{p.title}</h3>
@@ -95,7 +95,7 @@ function About() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {IMPACT.map((item, i) => ({ ...item, title: hc[`step${i + 1}Title` as keyof typeof hc] || item.title, text: hc[`step${i + 1}Text` as keyof typeof hc] || item.text, img: hc[`step${i + 1}Image` as keyof typeof hc] || item.img })).map((s, i) => (
             <Reveal key={s.title} delay={i * 80} className="text-center">
-              <img src={s.img} alt={s.title} loading="lazy" className="mx-auto aspect-square w-40 rounded-full object-cover" width={320} height={320} />
+              <img src={s.img} alt={s.title} loading="lazy" decoding="async" className="mx-auto aspect-square w-40 rounded-full object-cover" width={320} height={320} />
               <h3 className="mt-6 text-lg font-medium">{s.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
             </Reveal>

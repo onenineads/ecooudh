@@ -39,7 +39,7 @@ function Sustainability() {
           {stages.map((s, i) => {
             return (
               <Reveal key={i} delay={i * 90}>
-                <img src={s.image} alt={s.title} loading="lazy" className="aspect-[4/3] w-full object-cover" width={800} height={600} />
+                <img src={s.image} alt={s.title} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" width={800} height={600} />
                 <p className="eyebrow mt-5 text-bronze">Stage 0{i + 1}</p>
                 <h3 className="mt-2 text-lg font-medium">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
@@ -58,7 +58,7 @@ function Sustainability() {
           <div className="mt-12 grid gap-8 md:grid-cols-3">
             {cards.map((card, i) => (
               <Reveal key={i} delay={i * 90} className="overflow-hidden rounded-2xl border bg-background p-4 shadow-sm">
-                <img src={card.image} alt={card.title} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover" width={800} height={600} />
+                <img src={card.image} alt={card.title} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-xl object-cover" width={800} height={600} />
                 <h3 className="mt-6 px-2 text-xl font-semibold">{card.title}</h3>
                 <ul className="mt-4 list-disc space-y-2 px-2 pb-4 pl-7 text-sm leading-relaxed text-muted-foreground">
                   {card.points.map((x) => <li key={x}>{x}</li>)}

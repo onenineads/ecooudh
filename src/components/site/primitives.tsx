@@ -4,10 +4,21 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/i18n/locale";
 
-export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  immediate = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  immediate?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
+  const [shown, setShown] = useState(immediate);
   useEffect(() => {
+    if (immediate) return;
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
@@ -21,7 +32,7 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [immediate]);
   return (
     <div ref={ref} data-shown={shown} className={cn("reveal", className)} style={{ transitionDelay: `${delay}ms` }}>
       {children}
@@ -50,12 +61,12 @@ export function PageHero({
 }) {
   return (
     <section className="relative flex min-h-[64svh] md:min-h-[78svh] items-end overflow-hidden bg-obsidian text-on-dark">
-      <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" width={1920} height={1080} />
+      <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" width={1920} height={1080} fetchPriority="high" decoding="sync" />
       <div className="overlay-bottom absolute inset-0" />
       <div className="overlay-hero absolute inset-0 opacity-70" />
       <div className="container-site relative pb-16 pt-40 lg:pb-24">
         {crumbs && <Breadcrumbs items={crumbs} light />}
-        <Reveal>
+        <Reveal immediate>
           <Eyebrow>{eyebrow}</Eyebrow>
           <h1 className="display-lg mt-6 max-w-4xl">{title}</h1>
           {text && <p className="prose-body mt-6 text-on-dark-muted">{text}</p>}

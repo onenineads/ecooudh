@@ -22,7 +22,7 @@ function Gallery() {
         {photos.map((p, i) => (
           <Reveal key={`${p.img}-${i}`} delay={(i % 4) * 80}>
             <figure>
-              <div className="aspect-[4/5] overflow-hidden bg-muted"><img src={p.img} alt={p.caption} loading="lazy" className="img-zoom h-full w-full object-cover" /></div>
+              <div className="aspect-[4/5] overflow-hidden bg-muted"><img src={p.img} alt={p.caption} loading="lazy" decoding="async" className="img-zoom h-full w-full object-cover" /></div>
             </figure>
           </Reveal>
         ))}

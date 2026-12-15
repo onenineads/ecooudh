@@ -31,10 +31,10 @@ function Home() {
     <>
       {/* 01 Hero */}
       <section className="relative flex min-h-[88svh] items-center md:min-h-svh overflow-hidden bg-obsidian text-on-dark">
-        <img src={(c.hero.image || images.hero)} alt={c.hero.imageDescription} className="absolute inset-0 h-full w-full object-cover object-[70%_center]" width={1920} height={1088} fetchPriority="high" />
+        <img src={(c.hero.image || images.hero)} alt={c.hero.imageDescription} className="absolute inset-0 h-full w-full object-cover object-[70%_center]" width={1920} height={1088} fetchPriority="high" decoding="sync" />
         <div className="overlay-hero absolute inset-0" />
         <div className="container-site relative py-32">
-          <Reveal className="max-w-3xl">
+          <Reveal immediate className="max-w-3xl">
             <Eyebrow>{c.hero.text1}</Eyebrow>
             <h1 className="display-xl mt-8">{c.hero.text2}</h1>
             <p className="prose-body mt-8 text-lg text-on-dark-muted">{c.hero.text3}</p>
@@ -146,7 +146,7 @@ function Home() {
 
       {/* 07 Sustainability */}
       <section aria-labelledby="sustainability-title" className="relative isolate flex min-h-[30rem] items-center md:min-h-[36rem] overflow-hidden bg-obsidian text-on-dark">
-        <img src={(c.sustainability.image || images.homeSustainability)} alt={c.sustainability.imageDescription} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+        <img src={(c.sustainability.image || images.homeSustainability)} alt={c.sustainability.imageDescription} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
         <div className="overlay-hero absolute inset-0 -z-10" />
         <div className="container-site py-16 lg:py-24">
           <Reveal className="max-w-xl">
@@ -171,7 +171,7 @@ function Home() {
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
           {GALLERY.map((item, i) => ({ ...item, alt: c.gallery[`item${i+1}Alt`] || item.alt, img: c.gallery[`item${i+1}Image`] || item.img })).map((g, i) => (
             <Link key={g.alt} to="/gallery" className={`overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
-              <img src={g.img} alt={g.alt} loading="lazy" className="img-zoom aspect-square h-full w-full object-cover" />
+              <img src={g.img} alt={g.alt} loading="lazy" decoding="async" className="img-zoom aspect-square h-full w-full object-cover" />
             </Link>
           ))}
         </div>

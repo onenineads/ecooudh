@@ -71,6 +71,7 @@ function ProductPage() {
             width={1920}
             height={1200}
             fetchPriority="high"
+            decoding="sync"
             className="h-full w-full object-cover object-center transition-opacity duration-500"
           />
           <span
@@ -88,7 +89,7 @@ function ProductPage() {
             <Breadcrumbs light items={[{ label: t.nav.products, to: "/products" }, { label: p.name }]} />
           </div>
           <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
-            <Reveal className="pointer-events-auto lg:col-span-7">
+            <Reveal immediate className="pointer-events-auto lg:col-span-7">
               <Eyebrow>{p.tagline}</Eyebrow>
               <h1 className="display-xl mt-4 max-w-3xl">{p.name}</h1>
               {hc.price.trim() && <p className="mt-4 text-lg font-medium tracking-wide text-gold">{hc.price}</p>}
@@ -147,6 +148,7 @@ function ProductPage() {
                       src={photo.src}
                       alt=""
                       loading="lazy"
+                      decoding="async"
                       width={240}
                       height={240}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -222,6 +224,7 @@ function ProductPage() {
                           src={variant.image}
                           alt={variant.name}
                           loading="lazy"
+                          decoding="async"
                           width={720}
                           height={720}
                           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
