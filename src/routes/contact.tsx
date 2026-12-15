@@ -1,6 +1,7 @@
 import { usePageContent } from "@/lib/use-page-content";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useState, useRef, type FormEvent } from "react";
+import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Eyebrow, PageHero } from "@/components/site/primitives";
 import { useSiteDetails } from "@/lib/use-site-details";
@@ -9,6 +10,7 @@ import { contactImages } from "@/lib/images";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { contactSchema } from "@/lib/contact-schema";
+import { getWhatsAppLink } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (s: Record<string, unknown>): { type?: "wholesale" } =>
@@ -29,20 +31,19 @@ function Contact() {
   const wholesale = type === "wholesale";
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const f = Object.fromEntries(new FormData(e.currentTarget)) as {
+  function parseForm(form: HTMLFormElement) {
+    const f = Object.fromEntries(new FormData(form)) as {
       name?: string; email?: string; message?: string; company?: string; country?: string; volume?: string; type?: string;
     };
     const parsed = contactSchema.safeParse({ ...f, inquiry_type: wholesale ? "Wholesale & distribution" : f.type });
     setErrors({});
     if (!parsed.success) {
       setErrors(Object.fromEntries(parsed.error.issues.map(issue => [String(issue.path[0]), issue.message])));
-      return;
+      return null;
     }
     const d = parsed.data;
-    const subject = `EcoOudh Inquiry: ${d.inquiry_type}`;
     const lines = [
       `Name: ${d.name}`,
       `Email: ${d.email}`,
@@ -53,7 +54,25 @@ function Contact() {
       "",
       d.message,
     ].filter((line, i, arr) => line !== "" || (i > 0 && arr[i - 1] !== ""));
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    return { data: d, body: lines.join("\n") };
+  }
+
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const result = parseForm(e.currentTarget);
+    if (!result) return;
+    const subject = `EcoOudh Inquiry: ${result.data.inquiry_type}`;
+    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(result.body)}`;
+    setDone(true);
+  }
+
+  function submitWhatsApp() {
+    if (!formRef.current) return;
+    const result = parseForm(formRef.current);
+    if (!result) return;
+    const url = getWhatsAppLink(CONTACT.whatsapp, result.body);
+    if (!url) return;
+    window.open(url, "_blank", "noopener,noreferrer");
     setDone(true);
   }
 
@@ -107,7 +126,7 @@ function Contact() {
               <Button variant="outline-dark" size="xl" className="mt-6" onClick={() => setDone(false)}>{c.again}</Button>
             </div>
           ) : (
-            <form key={String(wholesale)} noValidate onSubmit={submit} className="mt-10 grid gap-8 sm:grid-cols-2">
+            <form ref={formRef} key={String(wholesale)} noValidate onSubmit={submit} className="mt-10 grid gap-8 sm:grid-cols-2">
               {field("name", c.name)}
               {field("email", c.email, { type: "email" })}
               {wholesale ? (
@@ -126,7 +145,15 @@ function Contact() {
               )}
               <div className="sm:col-span-2">{field("message", c.message, { area: true })}</div>
               <div className="sm:col-span-2">
-                <Button type="submit" variant="dark" size="xl">{c.submit}</Button>
+                <div className="flex flex-wrap gap-3">
+                  <Button type="submit" variant="dark" size="xl">{c.submit}</Button>
+                  {CONTACT.whatsapp && (
+                    <Button type="button" variant="outline-dark" size="xl" onClick={submitWhatsApp}>
+                      <MessageCircle className="size-4" aria-hidden="true" />
+                      Send via WhatsApp
+                    </Button>
+                  )}
+                </div>
                 {errors['submit'] && <p role="alert" className="mt-4 text-sm text-destructive">{errors['submit']}</p>}
                 <p className="mt-4 text-xs text-muted-foreground">{c.note}</p>
               </div>
