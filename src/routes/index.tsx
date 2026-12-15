@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { homepageQueryOptions } from "@/lib/homepage-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { Coins, Droplets, Flame, Globe, HeartHandshake, Leaf, Sparkles, Sprout, Trees } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductGrid, Split } from "@/components/site/blocks";
@@ -29,18 +30,91 @@ export const GALLERY = [
 
 function Home() {
   const { data: c } = useSuspenseQuery(homepageQueryOptions());
+  const heroSlides = [
+    {
+      src: c.hero.image || images.hero,
+      alt: c.hero.imageDescription,
+      eyebrow: c.hero.text1,
+      title: c.hero.text2,
+      text: c.hero.text3,
+      cta: c.hero.text4,
+      to: "/products" as const,
+    },
+    {
+      src: images.ourStory,
+      alt: c.story.imageDescription,
+      eyebrow: c.story.text1,
+      title: c.story.text2,
+      text: c.story.text3,
+      cta: c.story.text5,
+      to: "/about" as const,
+    },
+    {
+      src: images.homeSustainability,
+      alt: c.sustainability.imageDescription,
+      eyebrow: c.sustainability.text1,
+      title: c.sustainability.text2,
+      text: "Community-led agroforestry across Assam, with replanting initiatives for every harvest and a lasting pledge to forest conservation.",
+      cta: "Explore Sustainability",
+      to: "/sustainability" as const,
+    },
+  ];
+  const [heroIndex, setHeroIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setHeroIndex((current) => (current + 1) % heroSlides.length);
+    }, 9000);
+    return () => window.clearInterval(timer);
+  }, [heroSlides.length]);
+
   return (
     <>
       {/* 01 Hero */}
       <section className="relative flex min-h-[88svh] items-center md:min-h-svh overflow-hidden bg-obsidian text-on-dark">
-        <img src={(c.hero.image || images.hero)} alt={c.hero.imageDescription} className="absolute inset-0 h-full w-full object-cover object-[70%_center]" width={1920} height={1088} fetchPriority="high" decoding="sync" />
+        {heroSlides.map((slide, index) => {
+          const active = index === heroIndex;
+          return (
+            <img
+              key={`${slide.src}-${index}`}
+              src={slide.src}
+              alt={index === 0 ? slide.alt : ""}
+              aria-hidden={index !== 0}
+              width={1920}
+              height={1088}
+              fetchPriority={index === 0 ? "high" : "low"}
+              loading="eager"
+              decoding={index === 0 ? "sync" : "async"}
+              className={`absolute inset-0 h-full w-full object-cover object-[70%_center] transition-opacity duration-[3000ms] ease-[cubic-bezier(0.4,0,0.2,1)] will-change-[opacity] ${
+                active ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          );
+        })}
         <div className="overlay-hero absolute inset-0" />
         <div className="container-site relative py-32">
-          <Reveal immediate className="max-w-3xl">
-            <Eyebrow>{c.hero.text1}</Eyebrow>
-            <h1 className="display-xl mt-8">{c.hero.text2}</h1>
-            <p className="prose-body mt-8 text-lg text-on-dark-muted">{c.hero.text3}</p>
-            <div className="mt-12"><Button asChild variant="gold" size="xl"><Link to="/products">{c.hero.text4}</Link></Button></div>
+          <Reveal immediate className="grid max-w-3xl">
+            {heroSlides.map((slide, index) => {
+              const active = index === heroIndex;
+              return (
+                <div
+                  key={`${slide.eyebrow}-${index}`}
+                  aria-hidden={!active}
+                  className={`col-start-1 row-start-1 transition-opacity duration-[1800ms] ease-[cubic-bezier(0.4,0,0.2,1)] will-change-[opacity] ${
+                    active ? "opacity-100" : "pointer-events-none opacity-0"
+                  }`}
+                >
+                  <Eyebrow>{slide.eyebrow}</Eyebrow>
+                  <h1 className="display-xl mt-8">{slide.title}</h1>
+                  <p className="prose-body mt-8 text-lg text-on-dark-muted">{slide.text}</p>
+                  <div className="mt-12">
+                    <Button asChild variant="gold" size="xl" tabIndex={active ? undefined : -1}>
+                      <Link to={slide.to}>{slide.cta}</Link>
+                    </Button>
+                  </div>
+                </div>
+              );
+            })}
           </Reveal>
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-col items-center gap-2 text-on-dark-muted md:bottom-8" aria-hidden="true">
