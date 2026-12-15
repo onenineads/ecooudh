@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Trees, TrendingUp, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Eyebrow, PageHero, Reveal } from "@/components/site/primitives";
 import { useLocale } from "@/i18n/locale";
@@ -56,15 +57,21 @@ function Sustainability() {
             <h2 className="display-md mt-5">{c.impactTitle}</h2>
           </Reveal>
           <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {cards.map((card, i) => (
-              <Reveal key={i} delay={i * 90} className="overflow-hidden rounded-2xl border bg-background p-4 shadow-sm">
-                <img src={card.image} alt={card.title} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-xl object-cover" width={800} height={600} />
-                <h3 className="mt-6 px-2 text-xl font-semibold">{card.title}</h3>
-                <ul className="mt-4 list-disc space-y-2 px-2 pb-4 pl-7 text-sm leading-relaxed text-muted-foreground">
-                  {card.points.map((x) => <li key={x}>{x}</li>)}
-                </ul>
-              </Reveal>
-            ))}
+            {cards.map((card, i) => {
+              const CardIcon = [TrendingUp, Trees, Users][i] ?? Trees;
+              return (
+                <Reveal key={i} delay={i * 90} className="overflow-hidden rounded-2xl border bg-background p-4 shadow-sm">
+                  <img src={card.image} alt={card.title} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-xl object-cover" width={800} height={600} />
+                  <h3 className="mt-6 flex items-center gap-2.5 px-2 text-xl font-semibold">
+                    <CardIcon className="size-5 shrink-0 text-bronze" strokeWidth={1.5} aria-hidden />
+                    <span>{card.title}</span>
+                  </h3>
+                  <ul className="mt-4 list-disc space-y-2 px-2 pb-4 pl-7 text-sm leading-relaxed text-muted-foreground">
+                    {card.points.map((x) => <li key={x}>{x}</li>)}
+                  </ul>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

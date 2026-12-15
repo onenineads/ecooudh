@@ -1,7 +1,7 @@
 import { usePageContent } from "@/lib/use-page-content";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, useRef, type FormEvent } from "react";
-import { MessageCircle } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Eyebrow, PageHero } from "@/components/site/primitives";
 import { useSiteDetails } from "@/lib/use-site-details";
@@ -94,15 +94,24 @@ function Contact() {
       <section className="container-site section-y grid gap-16 lg:grid-cols-12">
         <aside className="space-y-10 lg:col-span-4">
           <div>
-            <Eyebrow tone="bronze">{c.emailLabel}</Eyebrow>
+            <Eyebrow tone="bronze" className="items-center gap-2">
+              <Mail className="size-3.5" strokeWidth={1.5} aria-hidden />
+              <span>{c.emailLabel}</span>
+            </Eyebrow>
             <a href={`mailto:${CONTACT.email}`} dir="ltr" className="mt-4 block text-lg hover:text-bronze">{CONTACT.email}</a>
           </div>
           <div>
-            <Eyebrow tone="bronze">{c.addressLabel}</Eyebrow>
+            <Eyebrow tone="bronze" className="items-center gap-2">
+              <MapPin className="size-3.5" strokeWidth={1.5} aria-hidden />
+              <span>{c.addressLabel}</span>
+            </Eyebrow>
             <p className="mt-4 leading-relaxed text-muted-foreground">{CONTACT.addressEn}</p>
           </div>
           <div>
-            <Eyebrow tone="bronze">{c.followLabel}</Eyebrow>
+            <Eyebrow tone="bronze" className="items-center gap-2">
+              <Share2 className="size-3.5" strokeWidth={1.5} aria-hidden />
+              <span>{c.followLabel}</span>
+            </Eyebrow>
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
               {CONTACT.social.map((s) => <li key={s.name}><a href={s.href} target="_blank" rel="noopener noreferrer" className="text-sm hover:text-bronze">{s.name}</a></li>)}
             </ul>

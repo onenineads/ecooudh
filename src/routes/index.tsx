@@ -1,8 +1,10 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { homepageQueryOptions } from "@/lib/homepage-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Coins, Droplets, Flame, Globe, HeartHandshake, Leaf, Sparkles, Sprout, Trees } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductGrid, Split } from "@/components/site/blocks";
+import { WhatsAppAction } from "@/components/site/WhatsAppFloat";
 import { Eyebrow, Reveal, TextLink } from "@/components/site/primitives";
 import { images } from "@/lib/images";
 import { seo } from "@/lib/seo";
@@ -41,6 +43,10 @@ function Home() {
             <div className="mt-12"><Button asChild variant="gold" size="xl"><Link to="/products">{c.hero.text4}</Link></Button></div>
           </Reveal>
         </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-col items-center gap-2 text-on-dark-muted md:bottom-8" aria-hidden="true">
+          <span className="eyebrow text-[10px]">Scroll</span>
+          <span className="scroll-line h-8 w-px bg-gold/80" />
+        </div>
       </section>
 
       {/* 02 Welcome */}
@@ -64,16 +70,22 @@ function Home() {
         </Reveal>
         <div className="mt-16 grid gap-12 text-left md:grid-cols-3">
           {[
-            [c.promise.text3, c.promise.text4],
-            [c.promise.text5, c.promise.text6],
-            [c.promise.text7, c.promise.text8],
-          ].map(([t, d], i) => (
-            <Reveal key={t} delay={i * 100} className="pt-8">
-              <p className="eyebrow text-bronze">0{i + 1}</p>
-              <h3 className="mt-4 font-display text-2xl">{t}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d}</p>
-            </Reveal>
-          ))}
+            [c.promise.text3, c.promise.text4, Leaf],
+            [c.promise.text5, c.promise.text6, Trees],
+            [c.promise.text7, c.promise.text8, Droplets],
+          ].map(([t, d, Icon], i) => {
+            const StepIcon = Icon as typeof Leaf;
+            return (
+              <Reveal key={String(t)} delay={i * 100} className="pt-8">
+                <div className="flex items-center justify-between text-bronze">
+                  <p className="eyebrow">0{i + 1}</p>
+                  <StepIcon className="size-4 opacity-80" strokeWidth={1.5} aria-hidden />
+                </div>
+                <h3 className="mt-4 font-display text-2xl">{String(t)}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{String(d)}</p>
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 
@@ -106,22 +118,27 @@ function Home() {
         </Reveal>
         <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            [c.craft.text3, c.craft.text4],
-            [c.craft.text5, c.craft.text6],
-            [c.craft.text7, c.craft.text8],
-            [c.craft.text9, c.craft.text10],
-          ].map(([t, d], i) => (
-            <Reveal key={t} delay={i * 100}>
-              <li className="list-none">
-                <span className="flex items-center gap-4">
-                  <span className="flex size-9 items-center justify-center border border-bronze text-xs text-bronze">{i + 1}</span>
-                  <span className="h-px flex-1 bg-border" aria-hidden />
-                </span>
-                <h3 className="mt-6 text-xl font-medium">{t}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d}</p>
-              </li>
-            </Reveal>
-          ))}
+            [c.craft.text3, c.craft.text4, Sprout],
+            [c.craft.text5, c.craft.text6, Sparkles],
+            [c.craft.text7, c.craft.text8, Flame],
+            [c.craft.text9, c.craft.text10, Globe],
+          ].map(([t, d, Icon], i) => {
+            const CraftIcon = Icon as typeof Sprout;
+            return (
+              <Reveal key={String(t)} delay={i * 100}>
+                <li className="list-none">
+                  <span className="flex items-center gap-4">
+                    <span className="flex size-9 items-center justify-center border border-bronze text-bronze">
+                      <CraftIcon className="size-4" strokeWidth={1.5} aria-hidden />
+                    </span>
+                    <span className="h-px flex-1 bg-border" aria-hidden />
+                  </span>
+                  <h3 className="mt-6 text-xl font-medium">{String(t)}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{String(d)}</p>
+                </li>
+              </Reveal>
+            );
+          })}
         </ol>
       </section>
 
@@ -131,15 +148,19 @@ function Home() {
           <Reveal><Eyebrow>{c.impact.text1}</Eyebrow><h2 className="display-lg mt-6">{c.impact.text2}</h2></Reveal>
           <div className="mt-16 grid gap-12 md:grid-cols-3">
             {[
-              [c.impact.text3, c.impact.text4],
-              [c.impact.text5, c.impact.text6],
-              [c.impact.text7, c.impact.text8],
-            ].map(([t, d], i) => (
-              <Reveal key={t} delay={i * 100} className="pt-8">
-                <h3 className="font-display text-3xl text-gold">{t}</h3>
-                <p className="mt-4 text-sm leading-relaxed text-on-dark-muted">{d}</p>
-              </Reveal>
-            ))}
+              [c.impact.text3, c.impact.text4, Coins],
+              [c.impact.text5, c.impact.text6, Trees],
+              [c.impact.text7, c.impact.text8, HeartHandshake],
+            ].map(([t, d, Icon], i) => {
+              const ImpactIcon = Icon as typeof Coins;
+              return (
+                <Reveal key={String(t)} delay={i * 100} className="pt-8">
+                  <ImpactIcon className="mb-4 size-5 text-gold/80" strokeWidth={1.5} aria-hidden />
+                  <h3 className="font-display text-3xl text-gold">{String(t)}</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-on-dark-muted">{String(d)}</p>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -169,7 +190,7 @@ function Home() {
           <TextLink to="/gallery">{c.gallery.text3}</TextLink>
         </Reveal>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
-          {GALLERY.map((item, i) => ({ ...item, alt: c.gallery[`item${i+1}Alt`] || item.alt, img: c.gallery[`item${i+1}Image`] || item.img })).map((g, i) => (
+          {GALLERY.map((item, i) => ({ ...item, alt: c.gallery[`item${i + 1}Alt`] || item.alt, img: c.gallery[`item${i + 1}Image`] || item.img })).map((g, i) => (
             <Link key={g.alt} to="/gallery" className={`overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
               <img src={g.img} alt={g.alt} loading="lazy" decoding="async" className="img-zoom aspect-square h-full w-full object-cover" />
             </Link>
@@ -185,7 +206,7 @@ function Home() {
             <p className="prose-body mx-auto mt-6 text-on-dark-muted">{c.contact.text2}</p>
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <Button asChild variant="gold" size="xl"><Link to="/contact">{c.contact.text3}</Link></Button>
-              <Button asChild variant="outline-light" size="xl"><Link to="/contact" search={{ type: "wholesale" }}>{c.contact.text4}</Link></Button>
+              <WhatsAppAction label="Chat on WhatsApp" variant="outline-light" size="xl" />
             </div>
           </Reveal>
         </div>
