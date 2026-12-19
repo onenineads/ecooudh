@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Coins, Droplets, Flame, Globe, HeartHandshake, Leaf, Sparkles, Sprout, Trees } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductGrid, Split } from "@/components/site/blocks";
+import { ReelsSection } from "@/components/site/ReelsSection";
 import { WhatsAppAction } from "@/components/site/WhatsAppFloat";
 import { Eyebrow, Reveal, TextLink } from "@/components/site/primitives";
 import { images } from "@/lib/images";
@@ -257,7 +258,10 @@ function Home() {
         </div>
       </section>
 
-      {/* 08 Gallery Preview */}
+      {/* 08 Latest Reels */}
+      <ReelsSection />
+
+      {/* 09 Gallery Preview */}
       <section className="container-site section-y">
         <Reveal className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div><Eyebrow tone="bronze">{c.gallery.text1}</Eyebrow><h2 className="display-lg mt-6">{c.gallery.text2}</h2></div>
