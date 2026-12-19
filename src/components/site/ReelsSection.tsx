@@ -178,7 +178,7 @@ export function ReelsSection() {
             </Button>
 
             {activeReel && (
-              <div className="relative aspect-[9/16] max-h-[78svh] w-auto overflow-hidden rounded-3xl bg-obsidian shadow-2xl sm:max-h-[84svh]">
+              <div className="relative aspect-video w-full max-w-4xl max-h-[82svh] overflow-hidden rounded-3xl bg-obsidian shadow-2xl">
                 <video
                   key={activeReel.src}
                   src={activeReel.src}
@@ -188,7 +188,7 @@ export function ReelsSection() {
                   loop
                   playsInline
                   muted={muted}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain"
                 />
               </div>
             )}

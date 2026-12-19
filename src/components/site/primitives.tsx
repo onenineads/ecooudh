@@ -80,7 +80,7 @@ export function Breadcrumbs({ items, light }: { items: { label: string; to?: str
   const { t } = useLocale();
   const all = [{ label: t.common.breadcrumbHome, to: "/" }, ...items];
   return (
-    <nav aria-label="Breadcrumb" className="mb-10">
+    <nav aria-label="Breadcrumb" className="mb-5 md:mb-10">
       <ol className={cn("flex flex-wrap items-center gap-2 text-xs", light ? "text-on-dark-muted" : "text-muted-foreground")}>
         {all.map((c, i) => (
           <li key={i} className="flex items-center gap-2">

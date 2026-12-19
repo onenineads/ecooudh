@@ -93,7 +93,7 @@ function Home() {
           );
         })}
         <div className="overlay-hero absolute inset-0" />
-        <div className="container-site relative py-32">
+        <div className="container-site relative pb-24 pt-28 md:py-32">
           <Reveal immediate className="grid max-w-3xl">
             {heroSlides.map((slide, index) => {
               const active = index === heroIndex;
@@ -143,7 +143,7 @@ function Home() {
           <Eyebrow tone="bronze">{c.promise.text1}</Eyebrow>
           <h2 className="display-lg mt-6">{c.promise.text2}</h2>
         </Reveal>
-        <div className="mt-16 grid gap-12 text-left md:grid-cols-3">
+        <div className="mt-10 grid gap-8 text-left md:mt-16 md:grid-cols-3 md:gap-12">
           {[
             [c.promise.text3, c.promise.text4, Leaf],
             [c.promise.text5, c.promise.text6, Trees],
@@ -151,7 +151,7 @@ function Home() {
           ].map(([t, d, Icon], i) => {
             const StepIcon = Icon as typeof Leaf;
             return (
-              <Reveal key={String(t)} delay={i * 100} className="pt-8">
+              <Reveal key={String(t)} delay={i * 100} className="pt-4 md:pt-8">
                 <div className="flex items-center justify-between text-bronze">
                   <p className="eyebrow">0{i + 1}</p>
                   <StepIcon className="size-4 opacity-80" strokeWidth={1.5} aria-hidden />

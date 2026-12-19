@@ -162,7 +162,7 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="container-site py-20 md:py-28">
+      <section className="container-site py-14 md:py-28">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
             <Eyebrow tone="bronze">A closer look</Eyebrow>
@@ -176,7 +176,7 @@ function ProductPage() {
             ))}
           </Reveal>
         </div>
-        <dl className="mt-16 grid gap-10 border-t border-border pt-12 sm:grid-cols-3 lg:gap-12">
+        <dl className="mt-10 grid gap-8 border-t border-border pt-8 sm:grid-cols-3 md:mt-16 md:gap-10 md:pt-12 lg:gap-12">
           {p.details.map((detail, index) => {
             const Icon = [MapPin, Flame, Sparkles][index] ?? Sparkles;
             return (

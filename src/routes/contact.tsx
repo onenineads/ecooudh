@@ -154,10 +154,10 @@ function Contact() {
               )}
               <div className="sm:col-span-2">{field("message", c.message, { area: true })}</div>
               <div className="sm:col-span-2">
-                <div className="flex flex-wrap gap-3">
-                  <Button type="submit" variant="dark" size="xl">{c.submit}</Button>
+                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <Button type="submit" variant="dark" size="xl" className="w-full sm:w-auto">{c.submit}</Button>
                   {CONTACT.whatsapp && (
-                    <Button type="button" variant="outline-dark" size="xl" onClick={submitWhatsApp}>
+                    <Button type="button" variant="outline-dark" size="xl" className="w-full sm:w-auto" onClick={submitWhatsApp}>
                       <MessageCircle className="size-4" aria-hidden="true" />
                       Send via WhatsApp
                     </Button>
