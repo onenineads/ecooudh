@@ -88,9 +88,9 @@ export function ReelsSection() {
         </a>
       </Reveal>
 
-      <div className="-mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:-mx-10 md:px-10 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
+      <div className="-mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-3 pl-[10px] pr-5 pt-[10px] scroll-pl-[10px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:-mx-10 md:px-10 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-4 lg:overflow-visible lg:p-0">
         {REELS.map((reel, index) => (
-          <Reveal key={reel.src} delay={(index % 6) * 60} className="w-[46vw] max-w-[190px] shrink-0 snap-start lg:w-auto lg:max-w-none">
+          <Reveal key={reel.src} immediate className="w-[46vw] max-w-[190px] shrink-0 snap-start lg:w-auto lg:max-w-none">
             <button
               type="button"
               aria-label={`Play ${reel.title}`}
