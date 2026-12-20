@@ -8,7 +8,7 @@ import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/products/")({
   head: () =>
-    seo("Our Oudh — The Collection", "Explore EcoOudh agarwood chips, agarwood oil, incense sticks and perfume, made from naturally formed oudh."),
+    seo("Our Oudh — The Collection", "Explore EcoOudh agarwood chips, agarwood oil, incense sticks and mukhallat blends, made from naturally formed oudh."),
   component: Products,
 });
 

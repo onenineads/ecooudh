@@ -11,9 +11,9 @@ export const Route = createFileRoute("/about")({
 });
 
 const PEOPLE = [
-  { title: "Cultural and ecological identity of the Mising people", img: ourStoryImages.peopleMising, text: "The Mising are one of Assam's most significant indigenous communities, with a history and culture closely linked to the floodplains of the Brahmaputra. Their stilt-house architecture, weaving traditions and ancestral knowledge of the local ecosystem shape everything they do." },
-  { title: "Naga tribes: heritage, craft and community resilience", img: ourStoryImages.peopleNaga, text: "The Naga tribes are renowned for craftsmanship, festivals and strong community governance. Their identity is rooted in forest stewardship, and our work helps strengthen tribe-based enterprises so communities can earn dignified incomes while living in balance with nature." },
-  { title: "Strengthening livelihoods for Tripura's Reang communities", img: ourStoryImages.peopleReang, text: "Among Tripura's oldest tribes, the Reang (Bru) community is known for bamboo craft, music and rich cultural expression. Through training and support for agarwood-based micro-enterprises, we help Reang households gain reliable income while reinforcing their cultural identity." },
+  { title: "The Naga tribes of Nagaland", img: ourStoryImages.peopleMising, text: "Our oud is grown and crafted with the Naga tribes of Nagaland – families who have looked after agarwood trees in their backyards for generations." },
+  { title: "Naga heritage, craft and community resilience", img: ourStoryImages.peopleNaga, text: "The Naga tribes are renowned for craftsmanship, festivals and strong community governance. Their identity is rooted in stewardship, and our work helps strengthen tribe-based enterprises so communities can earn dignified incomes." },
+  { title: "Backyard cultivation & local stewardship", img: ourStoryImages.peopleReang, text: "Through training and support for agarwood-based micro-enterprises, we help Naga households gain reliable income while reinforcing their cultural identity." },
 ];
 
 const IMPACT = [

@@ -74,19 +74,19 @@ export const PRODUCT_COLLECTIONS: Record<ProductSlug, ProductVariant[]> = {
   "agarwood-perfume": [
     {
       name: "Jurra",
-      description: "Artisanal oudh fragrance blend. Replace with variety details.",
+      description: "Blended in-house with different agarwood oils. Replace with variety details.",
       image: productGalleries["agarwood-perfume"][0],
       price: "",
     },
     {
-      name: "Agarwood Perfume · Edition 02",
-      description: "Artisanal oudh fragrance blend. Replace with variety details.",
+      name: "Mukhallat Blends · Edition 02",
+      description: "Blended in-house with different agarwood oils. Replace with variety details.",
       image: productGalleries["agarwood-perfume"][1],
       price: "",
     },
     {
-      name: "Agarwood Perfume · Edition 03",
-      description: "Artisanal oudh fragrance blend. Replace with variety details.",
+      name: "Mukhallat Blends · Edition 03",
+      description: "Blended in-house with different agarwood oils. Replace with variety details.",
       image: productGalleries["agarwood-perfume"][2],
       price: "",
     },

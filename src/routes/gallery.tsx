@@ -10,7 +10,7 @@ import { homepageQueryOptions } from "@/lib/homepage-query";
 
 export const Route = createFileRoute("/gallery")({
   loader: ({ context }) => context.queryClient.ensureQueryData(homepageQueryOptions()).then(() => undefined),
-  head: () => seo("Gallery", "Forests, resin, distillation and artisans — the world of EcoOudh in pictures."),
+  head: () => seo("Gallery", "Backyards, resin, distillation and artisans — the world of EcoOudh in pictures."),
   component: Gallery,
 });
 

@@ -70,7 +70,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "EcoOudh — Natural Agarwood from Northeast India" },
-      { name: "description", content: "Naturally formed agarwood and oudh from the forests and communities of Northeast India." },
+      { name: "description", content: "Naturally formed agarwood and oudh grown by farmers in Northeast India." },
       { name: "author", content: "EcoOudh" },
       { property: "og:site_name", content: "EcoOudh" },
       { property: "og:type", content: "website" },

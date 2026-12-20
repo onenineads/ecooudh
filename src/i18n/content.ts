@@ -17,7 +17,7 @@ export const PRODUCT_SLUGS: ProductSlug[] = [
 
 export const CONTACT = {
   email: "info@ecoagri.in",
-  addressEn: "EcoOudh, Kacharihat, Bongaon, Golaghat, Assam – 785702, India",
+  addressEn: "Diphuphar 'A', Dimapur, Nagaland – 797115",
   social: [
     { name: "Instagram", href: "https://www.instagram.com/ecooudh/" },
     { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61572336488886" },
@@ -25,7 +25,7 @@ export const CONTACT = {
     { name: "YouTube", href: "https://www.youtube.com/@EcoOudh" },
     { name: "X", href: "https://x.com/EcoOudh" },
   ],
-  whatsapp: "917510573800" as string,
+  whatsapp: "971586916906" as string,
 };
 
 type Product = {
@@ -43,7 +43,6 @@ const en = {
     about: "Our Story",
     sustainability: "Sustainability",
     people: "Our People",
-    vision: "Vision",
     contact: "Contact",
     inquire: "Inquire",
     menu: "Menu",
@@ -57,7 +56,7 @@ const en = {
     learnMore: "Learn more",
   },
   home: {
-    heroEyebrow: "Natural Agarwood · Northeast India",
+    heroEyebrow: "From the backyards of farmers in Northeast India",
     heroTitle: "The True Essence of Oudh.",
     heroText: "Discover naturally formed agarwood, rooted in tradition and shaped by nature.",
     heroCta: "Explore Our Oudh",
@@ -67,7 +66,7 @@ const en = {
     introTitle: "Nature Creates. Tradition Preserves.",
     introText: [
       "EcoOudh is a premium agarwood house dedicated to the timeless beauty of original, naturally formed oudh.",
-      "Rooted in tradition and guided by responsible stewardship, we bring authentic agarwood from the forests and communities of Northeast India to the world.",
+      "Rooted in tradition and guided by responsible stewardship, we bring authentic agarwood from the backyards of farmers in Northeast India to the world.",
     ],
     introCta: "Discover Our Story",
     pillars: [
@@ -80,8 +79,7 @@ const en = {
     originEyebrow: "Northeast India",
     originTitle: "Rooted in the Land. Guided by Nature.",
     originText: [
-      "Our agarwood comes from Northeast India — a region of extraordinary biodiversity and home to indigenous communities whose knowledge of the forest has been passed down for generations.",
-      "We work alongside communities in Assam, Tripura and Nagaland, connecting ancient traditions with a modern, global appreciation for authentic oudh.",
+      "Northeast India is home to one of the purest and most luxurious agarwoods in the world. For generations, families here have grown and cared for it – and our journey is about bringing this agar from their backyards to the world.",
     ],
     originCta: "Our Story",
     natureEyebrow: "Responsibility",
@@ -103,7 +101,7 @@ const en = {
     cta2: "Contact Us",
   },
   footer: {
-    about: "A premium agarwood house bringing naturally formed oudh from the forests and communities of Northeast India.",
+    about: "A premium agarwood house with the entire value chain under one roof – bringing naturally formed oud, crafted by the tribal communities of Northeast India.",
     products: "Our Oudh",
     company: "Company",
     contact: "Contact",
@@ -127,11 +125,11 @@ const en = {
   products: {
     "agarwood-chips": {
       name: "Agarwood Chips",
-      short: "Naturally resinous chips, prized for their deep aroma when warmed.",
+      short: "Resinous agarwood chips for a slow, rich burn.",
       tagline: "The wood, in its original form.",
       intro: [
         "Agarwood chips are oudh at its most elemental — fragments of resin-rich Aquilaria wood, kept in their natural state.",
-        "Warmed on charcoal or an electric burner in the traditional way, the resin slowly releases a deep, layered aroma that has perfumed homes and gatherings for centuries.",
+        "Warmed on charcoal or an electric burner in the traditional way, the resin slowly releases a deep, layered aroma that has scented homes and gatherings for centuries.",
       ],
       details: [
         { title: "Natural wood", text: "Pieces of Aquilaria wood in which resin has formed naturally over time." },
@@ -141,7 +139,7 @@ const en = {
     },
     "agarwood-oil": {
       name: "Agarwood Oil",
-      short: "Distilled using traditional slow methods to preserve the full character of agarwood.",
+      short: "Pure agarwood oil from our own distillery.",
       tagline: "Patience, distilled.",
       intro: [
         "Agarwood oil — dehn al oudh — is drawn from resinous wood through slow, traditional distillation.",
@@ -155,7 +153,7 @@ const en = {
     },
     "agarwood-incense-sticks": {
       name: "Agarwood Incense Sticks",
-      short: "A rich, soothing and deeply luxurious aroma for everyday ritual.",
+      short: "Made with real agarwood.",
       tagline: "A quiet ritual.",
       intro: [
         "Oudh incense sticks offer an accessible way to bring the aroma of agarwood into daily life.",
@@ -168,15 +166,15 @@ const en = {
       ],
     },
     "agarwood-perfume": {
-      name: "Agarwood Perfume",
-      short: "Crafted with rich agarwood for a refined and lasting fragrance.",
-      tagline: "Oudh, worn.",
+      name: "Mukhallat Blends",
+      short: "Blended in-house with different agarwood oils.",
+      tagline: "Oudh, blended.",
       intro: [
-        "Agarwood perfume carries the character of oudh into a refined, wearable fragrance.",
-        "It is an expression of EcoOudh's identity — warm, considered and rooted in natural agarwood.",
+        "Our Mukhallat Blends carry the character of oudh into a refined, wearable blend.",
+        "Blended in-house with different agarwood oils, each expression is warm, considered, and rooted in natural agarwood.",
       ],
       details: [
-        { title: "Fragrance experience", text: "Built around the warmth and depth of agarwood." },
+        { title: "Fragrance experience", text: "Built around the warmth and depth of pure agarwood oils." },
         { title: "Presentation", text: "Presented with understated care, befitting a precious material." },
         { title: "Identity", text: "A signature of the EcoOudh house." },
       ],
@@ -188,8 +186,7 @@ const en = {
     text: "Preserving the authenticity of natural oudh while creating meaningful opportunity for the communities of Northeast India.",
     introTitle: "Who we are",
     introText: [
-      "EcoOudh is a premium agarwood house dedicated to preserving the authenticity of natural oudh while creating meaningful economic opportunities for indigenous communities in Northeast India.",
-      "Our work is grounded in two commitments: protecting the integrity of original, naturally occurring agarwood, and creating sustainable livelihoods for the tribal communities who steward these forests.",
+      "Eco Oud is a premium agarwood house with the entire value chain under one roof. From agarwood trees grown in the backyards of farmers in Nagaland, to harvesting, distilling in our own units and blending, every step stays with us – crafted by the tribal communities of Northeast India.",
     ],
     natureTitle: "The rare treasure",
     natureText: [
@@ -203,16 +200,16 @@ const en = {
     ],
     peopleTitle: "People & communities",
     peopleText: [
-      "EcoOudh is a collaborative journey with the indigenous communities of Northeast India. We partner with the Mising community in Assam, Naga communities in Nagaland, and the Reang (Bru) community in Tripura.",
+      "Our oud is grown and crafted with the Naga tribes of Nagaland – families who have looked after agarwood trees in their backyards for generations.",
       "Our approach rests on one principle: sustainable development must be led by community values, and should enhance — not diminish — the identity of the people we work alongside.",
     ],
     philosophyTitle: "Our philosophy",
-    philosophyText: "Through responsible sourcing and transparent partnerships, EcoOudh connects ancient traditions with a modern, global appreciation for authentic agarwood. EcoOudh also supports the initiatives of the Eco-Agri Research Foundation.",
+    philosophyText: "Through responsible sourcing and transparent partnerships, EcoOudh connects ancient traditions with a modern, global appreciation for authentic agarwood.",
     cta: "Explore Our Oudh",
   },
   sustainability: {
     eyebrow: "Sustainability & Traceability",
-    title: "Every tree planted uplifts a family and restores a forest.",
+    title: "Every tree planted uplifts a family and sustains the land.",
     text: "A community-centred agroforestry model, designed for lasting impact on people and land.",
     modelTitle: "Our model",
     model: [
@@ -223,23 +220,12 @@ const en = {
     commitmentsTitle: "Our commitments",
     commitments: [
       { title: "Economic empowerment", items: ["Steady, year-round income for tribal families", "Women-led cooperatives managing processing units", "Youth trained in agri-based entrepreneurship"] },
-      { title: "Conservation & reforestation", items: ["Communities as custodians of living forests", "Replanting for long-term ecological resilience", "Landscape-level regeneration in flood-prone regions"] },
+      { title: "Conservation & reforestation", items: ["Communities as custodians of living ecosystems", "Replanting for long-term ecological resilience", "Landscape-level regeneration in flood-prone regions"] },
       { title: "Cultural preservation", items: ["Natural livelihoods that reduce youth migration", "Traditions, crafts and community life kept intact"] },
     ],
     traceTitle: "Traceability",
     traceText: "We aim to keep a clear line from the tree to the finished product. For documentation relating to a specific product or order, please contact us directly.",
     cta: "Request Information",
-  },
-  vision: {
-    eyebrow: "Vision",
-    title: "A global reference for authentic natural agarwood.",
-    statement: "To establish EcoOudh as a global reference for authentic natural agarwood, while creating sustainable livelihoods for indigenous communities and protecting the forests that make oudh possible.",
-    body: [
-      "Our vision is a self-reliant community in a thriving ecosystem.",
-      "We envision a future where the Mising and other tribal communities lead the global market for ethical agarwood — where economic prosperity reinforces cultural identity, where the local ecosystem grows healthier, and where this work becomes a replicable model for indigenous-led sustainable development.",
-    ],
-    cta: "Explore Our Oudh",
-    cta2: "Contact Us",
   },
   contact: {
     eyebrow: "Contact",
@@ -257,7 +243,7 @@ const en = {
     company: "Company",
     country: "Country",
     type: "Inquiry type",
-    types: ["Product information", "Agarwood Chips", "Agarwood Oil", "Agarwood Incense Sticks", "Agarwood Perfume", "Other"],
+    types: ["Product information", "Agarwood Chips", "Agarwood Oil", "Agarwood Incense Sticks", "Mukhallat Blends", "Other"],
     volume: "Products of interest & expected volume",
     message: "Message",
     submit: "Send inquiry",

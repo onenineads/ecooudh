@@ -13,13 +13,12 @@ const NAV = [
   { to: "/about", key: "about" },
   { to: "/sustainability", key: "sustainability" },
   { to: "/our-people", key: "people" },
-  { to: "/vision", key: "vision" },
   { to: "/contact", key: "contact" },
 ] as const;
 
 // Pages whose top section is a dark photo/background, so the unscrolled header uses light text.
 function startsDark(path: string) {
-  return ["/", "/about", "/sustainability", "/vision", "/contact", "/products", "/our-people"].includes(path) || path.startsWith("/products/");
+  return ["/", "/about", "/sustainability", "/contact", "/products", "/our-people"].includes(path) || path.startsWith("/products/");
 }
 
 export function Header() {

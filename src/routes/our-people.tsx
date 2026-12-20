@@ -5,7 +5,7 @@ import { seo } from "@/lib/seo";
 import { usePageContent } from "@/lib/use-page-content";
 
 export const Route = createFileRoute("/our-people")({
-  head: () => seo("Our People", "Meet the Mising, Naga and Reang communities of Northeast India who grow and craft EcoOudh agarwood."),
+  head: () => seo("Our People", "Meet the Naga tribes of Nagaland who grow and craft EcoOudh agarwood in their backyards."),
   component: OurPeople,
 });
 

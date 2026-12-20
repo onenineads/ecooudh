@@ -17,7 +17,6 @@ import { Route as OurPeopleRouteImport } from './routes/our-people'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SustainabilityRouteImport } from './routes/sustainability'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as VisionRouteImport } from './routes/vision'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 
@@ -61,11 +60,6 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VisionRoute = VisionRouteImport.update({
-  id: '/vision',
-  path: '/vision',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProductsIndexRoute = ProductsIndexRouteImport.update({
   id: '/products/',
   path: '/products/',
@@ -86,7 +80,6 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/sustainability': typeof SustainabilityRoute
   '/terms': typeof TermsRoute
-  '/vision': typeof VisionRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products/': typeof ProductsIndexRoute
 }
@@ -99,7 +92,6 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/sustainability': typeof SustainabilityRoute
   '/terms': typeof TermsRoute
-  '/vision': typeof VisionRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products': typeof ProductsIndexRoute
 }
@@ -113,7 +105,6 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/sustainability': typeof SustainabilityRoute
   '/terms': typeof TermsRoute
-  '/vision': typeof VisionRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products/': typeof ProductsIndexRoute
 }
@@ -128,7 +119,6 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sustainability'
     | '/terms'
-    | '/vision'
     | '/products/$slug'
     | '/products/'
   fileRoutesByTo: FileRoutesByTo
@@ -141,7 +131,6 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sustainability'
     | '/terms'
-    | '/vision'
     | '/products/$slug'
     | '/products'
   id:
@@ -154,7 +143,6 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sustainability'
     | '/terms'
-    | '/vision'
     | '/products/$slug'
     | '/products/'
   fileRoutesById: FileRoutesById
@@ -168,7 +156,6 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   SustainabilityRoute: typeof SustainabilityRoute
   TermsRoute: typeof TermsRoute
-  VisionRoute: typeof VisionRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
 }
@@ -231,13 +218,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/vision': {
-      id: '/vision'
-      path: '/vision'
-      fullPath: '/vision'
-      preLoaderRoute: typeof VisionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/products/': {
       id: '/products/'
       path: '/products'
@@ -264,7 +244,6 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   SustainabilityRoute: SustainabilityRoute,
   TermsRoute: TermsRoute,
-  VisionRoute: VisionRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   ProductsIndexRoute: ProductsIndexRoute,
 }

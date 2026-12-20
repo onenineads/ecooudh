@@ -16,13 +16,13 @@ export const Route = createFileRoute("/")({
   head: () =>
     seo(
       "The True Essence of Oudh",
-      "EcoOudh offers naturally formed agarwood chips, oil, incense and perfume from the forests and communities of Northeast India.",
+      "EcoOudh offers naturally formed agarwood chips, oil, incense sticks and mukhallat blends grown by farmers in Northeast India.",
     ),
   component: Home,
 });
 
 export const GALLERY = [
-  { img: images.gallery1, alt: "Forests of Northeast India" },
+  { img: images.gallery1, alt: "Backyards of Northeast India" },
   { img: images.gallery2, alt: "Resin-rich agarwood" },
   { img: images.gallery3, alt: "Distilled oudh oil" },
   { img: images.gallery4, alt: "Artisan hands" },
@@ -55,7 +55,7 @@ function Home() {
       alt: c.sustainability.imageDescription,
       eyebrow: c.sustainability.text1,
       title: c.sustainability.text2,
-      text: "Community-led agroforestry across Assam, with replanting initiatives for every harvest and a lasting pledge to forest conservation.",
+      text: "Community-led agroforestry across Nagaland, with replanting initiatives for every harvest and a lasting pledge to responsible cultivation.",
       cta: "Explore Sustainability",
       to: "/sustainability" as const,
     },

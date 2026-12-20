@@ -35,7 +35,6 @@ export function Footer() {
             <li><Link to="/about" className={linkCls}>{t.nav.about}</Link></li>
             <li><Link to="/sustainability" className={linkCls}>{t.nav.sustainability}</Link></li>
             <li><Link to="/our-people" className={linkCls}>{t.nav.people}</Link></li>
-            <li><Link to="/vision" className={linkCls}>{t.nav.vision}</Link></li>
             <li><Link to="/gallery" className={linkCls}>{details.galleryLink}</Link></li>
             <li><Link to="/contact" className={linkCls}>{t.nav.contact}</Link></li>
           </ul>
@@ -58,7 +57,6 @@ export function Footer() {
       </div>
       <div className="border-t border-line-dark">
         <div className="container-site flex flex-col gap-4 py-8 text-xs text-on-dark-muted sm:flex-row sm:items-center sm:justify-between">
-          <p className="eyebrow mb-2 text-gold sm:mb-0">{details.certification}</p>
           <p>© {new Date().getFullYear()} EcoOudh. {t.footer.rights}</p>
           <div className="flex gap-6">
             <Link to="/privacy" className="hover:text-gold">{t.footer.privacy}</Link>
