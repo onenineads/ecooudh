@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { ChevronLeft, ChevronRight, Play, Volume2, VolumeX, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Loader2, Play, Volume2, VolumeX, X } from "lucide-react";
 import { Eyebrow, Reveal } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
 import { images } from "@/lib/images";
@@ -21,9 +21,37 @@ export const REELS: ReelItem[] = [
   { src: "/videos/reel-6.mp4", poster: images.perfume, title: "EcoOudh Reel 06" },
 ];
 
+function ReelCard({ reel, onClick }: { reel: ReelItem; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={`Play ${reel.title}`}
+      onClick={onClick}
+      className="group relative aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-2xl bg-obsidian text-left shadow-sm transition-shadow duration-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+    >
+      <video
+        src={reel.src}
+        muted
+        loop
+        playsInline
+        autoPlay
+        preload="auto"
+        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+      />
+      <div className="overlay-bottom pointer-events-none absolute inset-0" />
+      <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <span className="inline-flex size-11 items-center justify-center rounded-full border border-on-dark/40 bg-obsidian/55 text-on-dark backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 group-hover:border-gold group-hover:text-gold">
+          <Play className="ml-0.5 size-4 fill-current" />
+        </span>
+      </span>
+    </button>
+  );
+}
+
 export function ReelsSection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [muted, setMuted] = useState(false);
+  const [modalLoading, setModalLoading] = useState(true);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
 
@@ -91,32 +119,13 @@ export function ReelsSection() {
       <div className="-mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-3 pl-[10px] pr-5 pt-[10px] scroll-pl-[10px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:-mx-10 md:px-10 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-4 lg:overflow-visible lg:p-0">
         {REELS.map((reel, index) => (
           <Reveal key={reel.src} immediate className="w-[46vw] max-w-[190px] shrink-0 snap-start lg:w-auto lg:max-w-none">
-            <button
-              type="button"
-              aria-label={`Play ${reel.title}`}
-              onClick={() => setActiveIndex(index)}
-              className="group relative aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-2xl bg-obsidian text-left shadow-sm transition-shadow duration-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            >
-              <video
-                src={reel.src}
-                poster={reel.poster}
-                muted
-                loop
-                playsInline
-                autoPlay
-                preload="metadata"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <div className="overlay-bottom pointer-events-none absolute inset-0" />
-              <span
-                className="absolute inset-0 flex items-center justify-center"
-                aria-hidden="true"
-              >
-                <span className="inline-flex size-11 items-center justify-center rounded-full border border-on-dark/40 bg-obsidian/55 text-on-dark backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 group-hover:border-gold group-hover:text-gold">
-                  <Play className="ml-0.5 size-4 fill-current" />
-                </span>
-              </span>
-            </button>
+            <ReelCard
+              reel={reel}
+              onClick={() => {
+                setModalLoading(true);
+                setActiveIndex(index);
+              }}
+            />
           </Reveal>
         ))}
       </div>
@@ -179,15 +188,23 @@ export function ReelsSection() {
 
             {activeReel && (
               <div className="relative aspect-video w-full max-w-4xl max-h-[82svh] overflow-hidden rounded-3xl bg-obsidian shadow-2xl">
+                {modalLoading && (
+                  <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-obsidian/40">
+                    <Loader2 className="size-8 animate-spin text-gold" aria-label="Loading video" />
+                  </div>
+                )}
                 <video
                   key={activeReel.src}
                   src={activeReel.src}
-                  poster={activeReel.poster}
                   controls
                   autoPlay
                   loop
                   playsInline
+                  preload="auto"
                   muted={muted}
+                  onWaiting={() => setModalLoading(true)}
+                  onCanPlay={() => setModalLoading(false)}
+                  onError={() => setModalLoading(false)}
                   className="h-full w-full object-contain"
                 />
               </div>
